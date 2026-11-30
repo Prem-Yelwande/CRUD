@@ -30,6 +30,7 @@ Each Todo item has the following fields:
 | DELETE | `/todos/{id}`     | Delete a todo                        |
 
 Interactive API docs are available at `/docs` (Swagger UI) and `/redoc` (ReDoc alternative).
+The raw OpenAPI schema is at `/openapi.json` — useful for generating client SDKs.
 
 ## Run
 
@@ -77,6 +78,7 @@ curl -X DELETE http://127.0.0.1:8000/todos/1
 - Prefer `/redoc` for a cleaner, documentation-focused view of the API.
 - The in-memory store makes it easy to experiment; restart the server to reset data.
 - **Tip:** Use a tool like httpie or the Swagger UI to quickly test edge cases (empty strings, duplicate IDs).
+- **Tip:** Fetch `/openapi.json` if you want to generate typed clients or import the schema into tools like Postman.
 
 ## Future Improvements
 - Add persistent storage (SQLite via SQLAlchemy or similar).
@@ -85,4 +87,4 @@ curl -X DELETE http://127.0.0.1:8000/todos/1
 - Improve input validation and error responses.
 - Add request rate limiting for production-like demos.
 
-Updated: 2026-11-28
+Updated: 2026-11-30
