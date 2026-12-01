@@ -8,6 +8,7 @@ Validation rejects empty descriptions and duplicate IDs with clear HTTP errors.
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from typing import List
 
 app = FastAPI(title="Todo CRUD")
 
@@ -21,7 +22,7 @@ class Todo(BaseModel):
 
 # In-memory store; data is lost on restart and is not safe for concurrent
 # writers without additional locking. Fine for learning and single-process demos.
-todos: list[Todo] = []
+todos: List[Todo] = []
 
 
 def _find_index(todo_id: int) -> int:
@@ -51,13 +52,13 @@ def create(todo: Todo) -> Todo:
             detail="Todo description cannot be empty or whitespace-only. Please provide a meaningful task description."
         )
     if _find_index(todo.id) != -1:
-        raise HTTPException(status_code=409, detail=f"Todo with id {todo.id} already exists")
+        raise HTTPException(status_code=409, detail=f"Todo with id {todo.id} already exists. Choose a unique ID.")
     todos.append(todo)
     return todo
 
 
 @app.get("/todos")
-def list_todos() -> list[Todo]:
+def list_todos() -> List[Todo]:
     """Return all todos currently stored in memory."""
     return todos
 
