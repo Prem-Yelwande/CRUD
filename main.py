@@ -60,6 +60,7 @@ def main(port: Optional[int] = None) -> None:
     print("Note: Todos are stored in-memory; all data resets when the server restarts.")
     print("Consider integrating a database (e.g., SQLite via SQLAlchemy) for production use.")
     print("For more details, see the README.md.")
+    # Suggestion: wrap uvicorn call in try/except for cleaner startup errors in future.
 
 
 if __name__ == "__main__":
