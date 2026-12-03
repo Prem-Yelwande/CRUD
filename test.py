@@ -4,6 +4,7 @@ Data lives in a Python list and resets when the process restarts.
 Useful as a minimal FastAPI example of create/read/update/delete.
 
 Validation rejects empty descriptions and duplicate IDs with clear HTTP errors.
+Note: Not suitable for concurrent multi-worker deployments without additional synchronization.
 """
 
 from fastapi import FastAPI, HTTPException
@@ -35,7 +36,10 @@ def _find_index(todo_id: int) -> int:
 
 @app.get("/")
 def root() -> dict:
-    """Simple health check and API entry point."""
+    """Simple health check and API entry point.
+
+    Returns current todo count so clients can quickly see if the store has data.
+    """
     return {"message": "Todo CRUD API is running", "docs": "/docs", "todos_count": len(todos)}
 
 
