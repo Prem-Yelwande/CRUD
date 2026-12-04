@@ -38,6 +38,7 @@ def main(port: Optional[int] = None) -> None:
         print("See README.md for full endpoint documentation.")
         return
 
+    actual_port = port if port is not None else 8000
     print("CRUD project — usage helper")
     print("The FastAPI app is defined in test.py (not this file).")
     if port:
@@ -45,8 +46,8 @@ def main(port: Optional[int] = None) -> None:
     else:
         print("Start the server with: uv run uvicorn test:app --reload")
     print("To allow external access, add: --host 0.0.0.0")
-    print("Interactive docs: http://127.0.0.1:8000/docs")
-    print("OpenAPI JSON:   http://127.0.0.1:8000/openapi.json")
+    print(f"Interactive docs: http://127.0.0.1:{actual_port}/docs")
+    print(f"OpenAPI JSON:   http://127.0.0.1:{actual_port}/openapi.json")
     print("Tip: Use --port <number> if the default port is busy.")
     print("Tip: Data resets on every restart (in-memory store).")
     print("Tip: For production, disable --reload and consider a process manager like Gunicorn.")
