@@ -62,6 +62,7 @@ def main(port: Optional[int] = None) -> None:
     print("Consider integrating a database (e.g., SQLite via SQLAlchemy) for production use.")
     print("For more details, see the README.md.")
     # Suggestion: wrap uvicorn call in try/except for cleaner startup errors in future.
+    # Tip: You can also import and call the app directly in scripts for testing.
 
 
 if __name__ == "__main__":
