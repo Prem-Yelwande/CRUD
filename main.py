@@ -22,6 +22,9 @@ For persistence, consider adding a database in a future iteration.
 from fastapi import FastAPI
 from typing import Optional
 
+# Default port suggested by the usage helper.
+DEFAULT_PORT: int = 8000
+
 
 def main(port: Optional[int] = None) -> None:
     """Print helpful usage instructions for the CRUD project.
@@ -33,18 +36,18 @@ def main(port: Optional[int] = None) -> None:
     if port is not None and not (1 <= port <= 65535):
         print(f"Error: Invalid port {port}. Port must be an integer between 1 and 65535 (inclusive).")
         print("Example of a valid call: main(port=8001)")
-        print("Common alternative: main(port=8000) for the default.")
+        print(f"Common alternative: main(port={DEFAULT_PORT}) for the default.")
         print("Avoid privileged ports below 1024 unless running with elevated permissions.")
         print("See README.md for full endpoint documentation.")
         return
 
-    actual_port = port if port is not None else 8000
+    actual_port = port if port is not None else DEFAULT_PORT
     print("CRUD project — usage helper")
     print("The FastAPI app is defined in test.py (not this file).")
     if port:
         print(f"Start the server with: uv run uvicorn test:app --reload --port {port}")
     else:
-        print("Start the server with: uv run uvicorn test:app --reload")
+        print(f"Start the server with: uv run uvicorn test:app --reload (default port {DEFAULT_PORT})")
     print("To allow external access, add: --host 0.0.0.0")
     print(f"Interactive docs: http://127.0.0.1:{actual_port}/docs")
     print(f"OpenAPI JSON:   http://127.0.0.1:{actual_port}/openapi.json")
