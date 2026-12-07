@@ -57,6 +57,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: Check /docs for interactive testing of all CRUD endpoints.")
     print("Tip: Always validate inputs and use HTTPS in production deployments.")
     print("Tip: The in-memory list in test.py is reset on every restart; suitable only for demos.")
+    print("Tip: Consider rate limiting and authentication for any public-facing deployment.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
