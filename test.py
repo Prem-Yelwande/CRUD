@@ -53,7 +53,7 @@ def create(todo: Todo) -> Todo:
     if not todo.todo or not todo.todo.strip():
         raise HTTPException(
             status_code=400,
-            detail="Todo description cannot be empty or whitespace-only. Please provide a meaningful task description."
+            detail="Todo description cannot be empty or contain only whitespace. Please provide a meaningful task description (at least one non-space character)."
         )
     if _find_index(todo.id) != -1:
         raise HTTPException(status_code=409, detail=f"Todo with id {todo.id} already exists. Choose a unique ID.")
@@ -82,7 +82,7 @@ def put(todo_id: int, updated_todo: Todo) -> Todo:
     if not updated_todo.todo or not updated_todo.todo.strip():
         raise HTTPException(
             status_code=400,
-            detail="Todo description cannot be empty or whitespace-only. Please provide a meaningful task description."
+            detail="Todo description cannot be empty or contain only whitespace. Please provide a meaningful task description (at least one non-space character)."
         )
     index = _find_index(todo_id)
     if index == -1:
