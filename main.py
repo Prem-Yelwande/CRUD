@@ -38,6 +38,7 @@ def main(port: Optional[int] = None) -> None:
         print("Example of a valid call: main(port=8001)")
         print(f"Common alternative: main(port={DEFAULT_PORT}) for the default.")
         print("Avoid privileged ports below 1024 unless running with elevated permissions.")
+        print("Ports 0 and negative values are also invalid.")
         print("See README.md for full endpoint documentation.")
         return
 
@@ -58,6 +59,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: Always validate inputs and use HTTPS in production deployments.")
     print("Tip: The in-memory list in test.py is reset on every restart; suitable only for demos.")
     print("Tip: Consider rate limiting and authentication for any public-facing deployment.")
+    print("Tip: Set an appropriate CORS policy if the frontend is hosted on a different origin.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
