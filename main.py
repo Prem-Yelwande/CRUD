@@ -39,6 +39,7 @@ def main(port: Optional[int] = None) -> None:
         print(f"Common alternative: main(port={DEFAULT_PORT}) for the default.")
         print("Avoid privileged ports below 1024 unless running with elevated permissions.")
         print("Ports 0 and negative values are also invalid.")
+        print("Tip: On most systems you can check which process is using a port with `lsof -i :<port>` or `netstat -tuln`.")
         print("See README.md for full endpoint documentation.")
         return
 
