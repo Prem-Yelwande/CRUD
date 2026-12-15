@@ -39,8 +39,20 @@ def root() -> dict:
     """Simple health check and API entry point.
 
     Returns current todo count so clients can quickly see if the store has data.
+    Also lists available endpoints for quick reference.
     """
-    return {"message": "Todo CRUD API is running", "docs": "/docs", "todos_count": len(todos)}
+    return {
+        "message": "Todo CRUD API is running",
+        "docs": "/docs",
+        "todos_count": len(todos),
+        "endpoints": {
+            "list": "GET /todos",
+            "create": "POST /todos",
+            "get": "GET /todos/{id}",
+            "update": "PUT /todos/{id}",
+            "delete": "DELETE /todos/{id}"
+        }
+    }
 
 
 @app.post("/todos", status_code=201)
