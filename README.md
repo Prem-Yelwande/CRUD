@@ -80,6 +80,7 @@ curl -X DELETE http://127.0.0.1:8000/todos/1
 - **Tip:** Use a tool like httpie or the Swagger UI to quickly test edge cases (empty strings, duplicate IDs).
 - **Tip:** Fetch `/openapi.json` if you want to generate typed clients or import the schema into tools like Postman.
 - **Tip:** Try `httpie` (`http POST :8000/todos id:=1 todo="Learn FastAPI" completed:=false`) for more readable request syntax than curl.
+- **Tip:** Because data lives only in memory, this app is best for local demos and learning; do not rely on it for any data you need to keep.
 
 ## Future Improvements
 - Add persistent storage (SQLite via SQLAlchemy or similar).
@@ -88,4 +89,4 @@ curl -X DELETE http://127.0.0.1:8000/todos/1
 - Improve input validation and error responses.
 - Add request rate limiting for production-like demos.
 
-Updated: 2026-12-13
+Updated: 2026-12-16
