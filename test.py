@@ -7,9 +7,9 @@ Validation rejects empty descriptions and duplicate IDs with clear HTTP errors.
 Note: Not suitable for concurrent multi-worker deployments without additional synchronization.
 """
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 
 app = FastAPI(title="Todo CRUD")
 
@@ -74,9 +74,14 @@ def create(todo: Todo) -> Todo:
 
 
 @app.get("/todos")
-def list_todos() -> List[Todo]:
-    """Return all todos currently stored in memory."""
-    return todos
+def list_todos(completed: Optional[bool] = Query(None, description="Filter by completion status")) -> List[Todo]:
+    """Return all todos currently stored in memory.
+
+    Optionally filter by completed status using the `completed` query parameter.
+    """
+    if completed is None:
+        return todos
+    return [t for t in todos if t.completed == completed]
 
 
 @app.get("/todos/{todo_id}")
