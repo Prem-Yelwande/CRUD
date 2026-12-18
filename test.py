@@ -15,7 +15,10 @@ app = FastAPI(title="Todo CRUD")
 
 
 class Todo(BaseModel):
-    """A simple todo item with an id, description, and completion status."""
+    """A simple todo item with an id, description, and completion status.
+
+    The list store is not thread-safe; use a database for multi-process deployments.
+    """
     id: int
     todo: str
     completed: bool = False
