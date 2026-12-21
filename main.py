@@ -64,6 +64,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: Prefer a reverse proxy (Nginx/Caddy) with TLS certificates for secure production access.")
     print("Tip: Use uvicorn workers or a process manager for better concurrency under load.")
     print("Tip: Run behind a reverse proxy with TLS for any externally reachable deployment.")
+    print("Tip: Never expose the raw uvicorn server directly to the internet without TLS and authentication.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
