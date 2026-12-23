@@ -65,6 +65,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: Use uvicorn workers or a process manager for better concurrency under load.")
     print("Tip: Run behind a reverse proxy with TLS for any externally reachable deployment.")
     print("Tip: Never expose the raw uvicorn server directly to the internet without TLS and authentication.")
+    print("Tip: For production, also enable HTTPS and restrict CORS to trusted origins only.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
