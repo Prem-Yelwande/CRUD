@@ -17,6 +17,7 @@ OpenAPI schema: http://127.0.0.1:8000/openapi.json
 
 Note: Data is stored in-memory and will be lost on server restart.
 For persistence, consider adding a database in a future iteration.
+This helper only prints usage; it does not start the server.
 """
 
 from fastapi import FastAPI
@@ -66,6 +67,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: Run behind a reverse proxy with TLS for any externally reachable deployment.")
     print("Tip: Never expose the raw uvicorn server directly to the internet without TLS and authentication.")
     print("Tip: For production, also enable HTTPS and restrict CORS to trusted origins only.")
+    print("Caution: This is a demo-only in-memory store; do not use for any real data or multi-user scenarios without adding persistence and auth.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
