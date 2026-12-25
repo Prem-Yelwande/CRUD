@@ -68,6 +68,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: Never expose the raw uvicorn server directly to the internet without TLS and authentication.")
     print("Tip: For production, also enable HTTPS and restrict CORS to trusted origins only.")
     print("Caution: This is a demo-only in-memory store; do not use for any real data or multi-user scenarios without adding persistence and auth.")
+    print("Reminder: Add input validation (e.g. Pydantic models) and auth before any real use.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
