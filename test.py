@@ -26,6 +26,7 @@ class Todo(BaseModel):
 
 # In-memory store; data is lost on restart and is not safe for concurrent
 # writers without additional locking. Fine for learning and single-process demos.
+# For production, replace with a database-backed store (e.g. SQLAlchemy).
 todos: List[Todo] = []
 
 
@@ -81,6 +82,7 @@ def list_todos(completed: Optional[bool] = Query(None, description="Filter by co
     """Return all todos currently stored in memory.
 
     Optionally filter by completed status using the `completed` query parameter.
+    Example: GET /todos?completed=true returns only finished items.
     """
     if completed is None:
         return todos
