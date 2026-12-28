@@ -27,6 +27,7 @@ class Todo(BaseModel):
 # In-memory store; data is lost on restart and is not safe for concurrent
 # writers without additional locking. Fine for learning and single-process demos.
 # For production, replace with a database-backed store (e.g. SQLAlchemy).
+# Tip: For multi-worker setups, consider Redis or a proper DB with connection pooling.
 todos: List[Todo] = []
 
 
@@ -121,4 +122,4 @@ def delete(todo_id: int) -> dict:
     if index == -1:
         raise HTTPException(status_code=404, detail=f"Todo with id {todo_id} not found")
     deleted = todos.pop(index)
-    return {"detail": f"Todo '{deleted.todo}' (id {todo_id}) deleted successfully"}
+    return {"detail": f"Todo '{deleted.todo}' (id {todo_id}) deleted successfully. Remaining todos: {len(todos)}"}
