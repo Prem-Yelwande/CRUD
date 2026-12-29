@@ -69,6 +69,7 @@ def main(port: Optional[int] = None) -> None:
     print("Tip: For production, also enable HTTPS and restrict CORS to trusted origins only.")
     print("Caution: This is a demo-only in-memory store; do not use for any real data or multi-user scenarios without adding persistence and auth.")
     print("Reminder: Add input validation (e.g. Pydantic models) and auth before any real use.")
+    print("Tip: Test endpoints quickly with HTTPie, e.g. `http GET http://127.0.0.1:{actual_port}/docs` or curl.")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
