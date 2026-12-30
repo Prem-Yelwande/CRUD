@@ -70,6 +70,7 @@ def main(port: Optional[int] = None) -> None:
     print("Caution: This is a demo-only in-memory store; do not use for any real data or multi-user scenarios without adding persistence and auth.")
     print("Reminder: Add input validation (e.g. Pydantic models) and auth before any real use.")
     print("Tip: Test endpoints quickly with HTTPie, e.g. `http GET http://127.0.0.1:{actual_port}/docs` or curl.")
+    print("Tip: Check if a port is in use before starting with `lsof -i :8000` (macOS/Linux) or `netstat -ano | findstr :8000` (Windows).")
     print("")
     print("Data model reminder:")
     print("  - id (int), todo (str), completed (bool)")
