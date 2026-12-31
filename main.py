@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Placeholder entry point for the CRUD project.
 
 The actual FastAPI application lives in test.py.
@@ -25,6 +26,9 @@ from typing import Optional
 
 # Default port suggested by the usage helper.
 DEFAULT_PORT: int = 8000
+# Valid TCP port range (1-65535).
+MIN_PORT: int = 1
+MAX_PORT: int = 65535
 
 
 def main(port: Optional[int] = None) -> None:
@@ -34,8 +38,8 @@ def main(port: Optional[int] = None) -> None:
         port: Optional custom port number to suggest in the instructions.
               Must be between 1 and 65535 if provided.
     """
-    if port is not None and not (1 <= port <= 65535):
-        print(f"Error: Invalid port {port}. Port must be an integer between 1 and 65535 (inclusive).")
+    if port is not None and not (MIN_PORT <= port <= MAX_PORT):
+        print(f"Error: Invalid port {port}. Port must be an integer between {MIN_PORT} and {MAX_PORT} (inclusive).")
         print("Example of a valid call: main(port=8001)")
         print(f"Common alternative: main(port={DEFAULT_PORT}) for the default.")
         print("Avoid privileged ports below 1024 unless running with elevated permissions.")
